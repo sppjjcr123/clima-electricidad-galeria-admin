@@ -1,0 +1,30 @@
+[
+  {
+    "type": "image",
+    "title": "Instalación Residencial",
+    "description": "Instalación eléctrica completa en vivienda unifamiliar, con paneles y tablero nuevos.",
+    "src": "assets/demo-media/project1.jpg",
+    "alt": "Instalación eléctrica en vivienda"
+  },
+  {
+    "type": "image",
+    "title": "Mantenimiento Industrial",
+    "description": "Servicio de mantenimiento preventivo en planta industrial: inspección y reemplazo de componentes.",
+    "src": "assets/demo-media/project2.jpg",
+    "alt": "Técnico realizando mantenimiento industrial"
+  },
+  {
+    "type": "image",
+    "title": "Montaje de Paneles",
+    "description": "Montaje y conexión de paneles eléctricos en terraza comercial, con pruebas y certificación.",
+    "src": "assets/demo-media/project3.jpg",
+    "alt": "Montaje de paneles eléctricos en techo"
+  },
+  {
+    "type": "video",
+    "title": "Resumen de Proyecto",
+    "description": "Video demostrativo con el antes y después de una instalación eléctrica integral.",
+    "src": "assets/demo-media/demo-video.mp4",
+    "alt": "Video demostrativo del proyecto"
+  }
+]

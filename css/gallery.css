@@ -1,0 +1,512 @@
+:root {
+  --blue: #113a8f;
+  --blue-dark: #0a2a66;
+  --accent: #25d366;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --shadow: 0 10px 25px rgba(8, 29, 79, 0.06);
+  --radius: 14px;
+  --max-width: 1100px;
+  --gap: 20px;
+  --transition: 200ms ease;
+  --danger: #dc2626;
+  --success: #059669;
+}
+
+/* Reset / Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #14233a;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 28px;
+}
+
+/* Layout container */
+.container {
+  width: min(calc(100% - 48px), var(--max-width));
+  margin: 0 auto;
+}
+
+/* Headings */
+h1, h2, h3 {
+  margin: 0 0 10px 0;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(1.4rem, 3.6vw, 2rem);
+}
+
+h2 {
+  font-size: clamp(1.15rem, 2.6vw, 1.35rem);
+}
+
+h3 {
+  font-size: 1rem;
+  color: #0f2340;
+}
+
+/* Utility text */
+.muted {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), opacity var(--transition);
+  box-shadow: 0 6px 18px rgba(17, 58, 143, 0.12);
+  font-size: 0.95rem;
+}
+
+.btn:hover,
+.btn:focus {
+  transform: translateY(-3px);
+  background: var(--blue-dark);
+  outline: none;
+  box-shadow: 0 12px 28px rgba(17, 58, 143, 0.12);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/* Variant buttons */
+.btn--primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn--danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn--success {
+  background: var(--success);
+  color: #fff;
+}
+
+/* Disabled state for buttons */
+.btn[disabled],
+.btn.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Forms */
+.form-row {
+  margin-bottom: 14px;
+}
+
+.form-row label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: #102034;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #0f2438;
+  font-size: 1rem;
+  transition: box-shadow var(--transition), border-color var(--transition);
+  resize: vertical;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 6px 18px rgba(17, 58, 143, 0.08);
+}
+
+/* File input: custom friendly */
+input[type="file"] {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px dashed #d1d5db;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  cursor: pointer;
+  color: #0f2438;
+  font-size: 0.95rem;
+}
+
+/* Textarea */
+textarea {
+  min-height: 84px;
+  line-height: 1.5;
+}
+
+/* Messages */
+#authMessage,
+#uploadProgress {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #0f2438;
+}
+
+#authMessage {
+  background: rgba(17, 58, 143, 0.04);
+  border: 1px solid rgba(17, 58, 143, 0.06);
+}
+
+#uploadProgress {
+  background: rgba(16, 160, 121, 0.04);
+  border: 1px solid rgba(16, 160, 121, 0.06);
+  color: #0f5138;
+}
+
+/* Uploaded list */
+#uploadedList {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+#uploadedList .media-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+/* Gallery controls */
+.gallery-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.gallery-controls label {
+  font-weight: 700;
+  color: #102034;
+}
+
+.gallery-controls select {
+  max-width: 220px;
+}
+
+/* Media gallery grid */
+.media-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-top: 8px;
+}
+
+/* Media item card */
+.media-item {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.media-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(8, 29, 79, 0.12);
+}
+
+/* Images and videos inside media item */
+.media-item img,
+.media-item video {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Media content block */
+.media-content {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.media-content h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--blue);
+}
+
+.media-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Small view for uploaded list items */
+#uploadedList .media-item h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--blue);
+}
+
+/* Accessibility focus outlines */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(17, 58, 143, 0.14);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+
+/* Tablet and small desktops */
+@media (max-width: 1000px) {
+  .media-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  body {
+    padding: 20px;
+  }
+
+  .media-item img,
+  .media-item video {
+    height: 200px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  body {
+    padding: 16px;
+  }
+
+  .media-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .media-item img,
+  .media-item video {
+    height: 180px;
+  }
+
+  .btn {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border-radius: 10px;
+  }
+
+  .gallery-controls {
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .gallery-controls label {
+    font-size: 0.95rem;
+  }
+}
+
+/* Utility helpers */
+.hidden {
+  display: none !important;
+}
+
+/* Small visual polish for file inputs and labels */
+.form-row input[type="file"]::-webkit-file-upload-button {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.form-row input[type="file"]::-webkit-file-upload-button:hover {
+  background: var(--blue-dark);
+}
+
+/* Ensure selects and inputs are consistent on iOS */
+select, input, textarea {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Keep layout tidy when long descriptions exist */
+.media-content p {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Modal classes for dynamic modals created by JS */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 640px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  color: #0f2340;
+}
+
+.modal-panel h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.125rem;
+  color: var(--blue);
+}
+
+.modal-input,
+.modal-textarea,
+.modal-select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6eef8;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #0f2438;
+  background: #fff;
+}
+
+.modal-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+/* Modal button variants */
+.modal-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.modal-btn--cancel {
+  background: #fff;
+  border: 1px solid #e6eef8;
+  color: #0f2340;
+}
+
+.modal-btn--primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.modal-btn--danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Toast / temporary message styling (used by showTempMessage) */
+.toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: rgba(15,36,56,0.95);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(8,29,79,0.12);
+  z-index: 99999;
+  font-weight: 700;
+}
+
+/* Utility for small badges */
+.badge {
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #0f2438;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Minor table/list styles for uploadedList entries */
+.uploaded-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}

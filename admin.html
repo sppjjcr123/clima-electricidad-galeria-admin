@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Galería Clima y Electricidad</title>
+  <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Panel de Administración - Galería</h1>
+
+    <section id="authSection">
+      <h2>Ingresar</h2>
+      <form id="loginForm">
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" type="email" required>
+        </div>
+        <div class="form-row">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" required>
+        </div>
+        <div class="form-row">
+          <button id="loginBtn" type="submit" class="btn">Iniciar sesión</button>
+          
+        </div>
+      </form>
+      <div id="authMessage" role="status" aria-live="polite"></div>
+    </section>
+<button id="logoutBtn" type="button" class="btn" style="display:none;">Cerrar sesión</button>
+
+    <section id="adminControls" style="display:none;">
+      <h2>Subir medio</h2>
+      <form id="uploadForm">
+        <div class="form-row">
+          <label for="mediaFile">Archivo (imagen o video)</label>
+          <input id="mediaFile" type="file" accept="image/*,video/*" required>
+        </div>
+        <div class="form-row">
+          <label for="title">Título</label>
+          <input id="title" type="text" required>
+        </div>
+        <div class="form-row">
+          <label for="description">Descripción</label>
+          <textarea id="description" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="tags">Tags (separados por comas)</label>
+          <input id="tags" type="text">
+        </div>
+        <div class="form-row">
+          <label for="thumbnail">Thumbnail (opcional, para video)</label>
+          <input id="thumbnail" type="file" accept="image/*">
+        </div>
+        <div class="form-row">
+          <button class="btn" id="uploadBtn" type="submit">Subir</button>
+        </div>
+        <div id="uploadProgress" role="status" aria-live="polite"></div>
+      </form>
+
+      <h3>Items subidos (solo admin)</h3>
+      <div id="uploadedList"></div>
+    </section>
+
+    <p class="muted">Final Galeria Administrada para Clima y Electricidad.</p>
+  </main>
+
+  <script type="module" src="js/firebase-loader.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

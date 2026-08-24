@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Galería - Clima y Electricidad</title>
+  <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Nuestros Proyectos</h1>
+
+    <div class="gallery-controls">
+      <label for="filterType">Filtrar:</label>
+      <select id="filterType">
+        <option value="all">Todos</option>
+        <option value="image">Imágenes</option>
+        <option value="video">Videos</option>
+      </select>
+    </div>
+
+    <section id="galleryRoot" class="media-gallery" aria-live="polite"></section>
+
+    <div id="loadMoreWrap" style="text-align:center; margin-top:20px;">
+      <button id="loadMore" class="btn">Cargar más</button>
+    </div>
+  </main>
+
+  <script type="module" src="js/firebase-loader.js"></script>
+  <script type="module" src="js/gallery.js"></script>
+</body>
+</html>
